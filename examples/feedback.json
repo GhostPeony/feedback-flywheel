@@ -1,0 +1,26 @@
+{
+  "endpoint": "https://yourproject.com/api/agent-feedback",
+  "method": "POST",
+  "auth": "bearer",
+  "auth_env": "FEEDBACK_API_KEY",
+  "council": {
+    "enabled": true,
+    "size": 3,
+    "min_providers": 2,
+    "auto_apply_categories": ["typo", "broken_link", "missing_import"],
+    "always_human_review": ["auth", "security", "install", "credentials"],
+    "models": [
+      {"provider": "anthropic", "model": "claude-sonnet-4-5-20250929"},
+      {"provider": "openai", "model": "gpt-4o"},
+      {"provider": "google", "model": "gemini-2.5-pro"}
+    ]
+  },
+  "rate_limits": {
+    "per_source_daily": 10,
+    "per_endpoint_daily": 100
+  },
+  "trust": {
+    "new_source_auto_apply": false,
+    "trust_threshold": 10
+  }
+}
