@@ -54,6 +54,17 @@ Then use `/feedback` after any coding session.
 
 The skill is a markdown spec — any agent that reads markdown instructions can follow it. Add the `SKILL.md` contents to your agent's system prompt or instruction file.
 
+## Quickstart
+
+See **[QUICKSTART.md](QUICKSTART.md)** for the full integration guide with code examples.
+
+| Level | Setup Time | What You Get |
+|-------|-----------|--------------|
+| **1. Local** | 30 seconds | Feedback files in PRs. Add one line to your README. |
+| **2. Webhook** | 2 minutes | Feedback POSTed to your endpoint. Node.js + Python examples included. |
+| **3. Council** | 5 minutes | Multi-agent review before feedback reaches you. Auto-apply safe changes. |
+| **4. GitHub Issues** | 2 minutes | Each friction point becomes a GitHub issue with labels. |
+
 ## For Library Maintainers
 
 Want to receive structured feedback from every agent that uses your library?
