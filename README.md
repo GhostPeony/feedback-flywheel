@@ -95,6 +95,32 @@ Your endpoint receives structured JSON with library name, version, agent identit
 
 Each feedback entry becomes a GitHub issue with the `agent-feedback` label, auto-tagged with severity and whether it's a documentation gap.
 
+## Review Council — Multi-Agent Governance
+
+How do you let agents improve documentation without letting them poison it? The **Review Council** — a multi-agent consensus system where independent AI models review every feedback submission from different angles before anything touches your docs.
+
+```
+Feedback submitted → Safety Reviewer (adversarial red-team)
+                   → Accuracy Reviewer (fact-checks claims)
+                   → Priority Reviewer (triages severity)
+                            ↓
+                     Unanimous = auto-apply (safe categories only)
+                     Majority = human review queue
+                     Any safety flag = blocked
+```
+
+**Key guarantees:**
+- **No single agent has unilateral authority** — consensus required
+- **Multi-provider** — council mixes Claude + GPT + Gemini so no single provider's blind spot is exploitable
+- **Submitter excluded** — the agent that wrote the feedback is never on the council reviewing it
+- **Safe categories only** for auto-apply — typos, broken links, missing imports. Auth/security docs always require human approval
+- **Trust is earned** — new sources start with everything queued for human review. Auto-apply eligibility after 10+ accepted submissions
+- **Full audit trail** — every vote, every decision, every override is logged
+
+Cost: ~$0.02 per review ($60/month at 100 entries/day). Cheaper than one hour of manual triage per week.
+
+See [COUNCIL.md](COUNCIL.md) for the full governance spec, voting protocol, anti-gaming measures, and implementation guide.
+
 ## What Feedback Looks Like
 
 ```markdown
